@@ -89,9 +89,28 @@ footer a { color: var(--tx2); margin-right: 14px; }
   figure svg { min-width: 640px; }
   figcaption { position: sticky; left: 0; }
 }
-.shot { margin: 16px 0 28px; background: var(--surf); border: 1px solid var(--line); border-left: 3px solid var(--acc); border-radius: 12px; padding: 14px 18px; }
-.shot p { margin: 0; }
-.shot-k { display: block; font-size: 12px; color: var(--tx3); margin-bottom: 4px; }
+/* console illustrations */
+.s-win { fill: var(--surf); stroke: var(--acc); stroke-width: 1.5; }
+.s-sep { stroke: var(--line); stroke-width: 1; fill: none; }
+.s-head { stroke: var(--tx1); stroke-width: 1.5; }
+.s-b { fill: var(--tx2); font: 13px "Segoe UI", system-ui, sans-serif; }
+.s-b1 { fill: var(--tx1); font: 500 13px "Segoe UI", system-ui, sans-serif; }
+.s-n { fill: var(--tx1); font: 600 26px "Segoe UI", system-ui, sans-serif; }
+.t-warn { fill: var(--warn); font: 500 12px "Segoe UI", system-ui, sans-serif; }
+.t-radio { fill: var(--radio); font: 500 12px "Segoe UI", system-ui, sans-serif; }
+.t-2 { fill: var(--tx2); font: 500 12px "Segoe UI", system-ui, sans-serif; }
+.t-on { fill: var(--surf); font: 600 13px "Segoe UI", system-ui, sans-serif; }
+.f-warn { fill: var(--warn); } .f-surf { fill: var(--surf); } .f-s2 { fill: var(--surf2); }
+.p-bad { fill: color-mix(in srgb, var(--bad) 12%, var(--surf)); stroke: color-mix(in srgb, var(--bad) 50%, var(--surf)); stroke-width: 1; }
+.p-warn { fill: color-mix(in srgb, var(--warn) 12%, var(--surf)); stroke: color-mix(in srgb, var(--warn) 50%, var(--surf)); stroke-width: 1; }
+.p-neu { fill: var(--surf2); stroke: var(--line); stroke-width: 1; }
+.a-soft { fill: color-mix(in srgb, var(--acc) 16%, transparent); stroke: color-mix(in srgb, var(--acc) 55%, transparent); stroke-width: 1; }
+.m-held { fill: var(--surf); stroke: var(--bad); stroke-width: 2; }
+.i-line { stroke: var(--tx2); stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.i-acc { stroke: var(--acc); stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.w1 { stroke: var(--radio); stroke-width: 3; stroke-linecap: round; fill: none; }
+.w2 { stroke: var(--acc); stroke-width: 3; stroke-linecap: round; fill: none; }
+.dim { opacity: .35; }
 </style>
 </head>
 <body>
@@ -112,6 +131,30 @@ footer a { color: var(--tx2); margin-right: 14px; }
 <tr><td>Phones and PBX</td><td>IP phones on many switch ports, and one or more PBXs</td></tr>
 <tr><td>Call recording</td><td>Recorders that capture calls and keep the audio</td></tr>
 </tbody></table></div>
+<figure>
+<svg viewBox="0 0 860 280" role="img" aria-label="Today: four separate tools, each with its own sign-in. With UTMS: one console with one sign-in that shows the network, the phones and PBX, and call recording, each with a green status dot.">
+  <text class="s-t" x="20" y="28">Today</text>
+  <text class="s-s" x="20" y="46">a separate tool and sign-in for each system</text>
+  <g transform="translate(20,64)"><rect class="s-box" width="180" height="94" rx="10"/><text class="s-t" x="16" y="28">Switch tool</text><rect class="s-box2" x="16" y="44" width="148" height="32" rx="6"/><g transform="translate(28,52)"><rect class="i-line" y="6" width="12" height="9" rx="2"/><path class="i-line" d="M3 6v-2a3 3 0 0 1 6 0v2"/></g><text class="s-s" x="50" y="65">Own sign-in</text></g>
+  <g transform="translate(214,64)"><rect class="s-box" width="180" height="94" rx="10"/><text class="s-t" x="16" y="28">Router tool</text><rect class="s-box2" x="16" y="44" width="148" height="32" rx="6"/><g transform="translate(28,52)"><rect class="i-line" y="6" width="12" height="9" rx="2"/><path class="i-line" d="M3 6v-2a3 3 0 0 1 6 0v2"/></g><text class="s-s" x="50" y="65">Own sign-in</text></g>
+  <g transform="translate(20,172)"><rect class="s-box" width="180" height="94" rx="10"/><text class="s-t" x="16" y="28">PBX admin</text><rect class="s-box2" x="16" y="44" width="148" height="32" rx="6"/><g transform="translate(28,52)"><rect class="i-line" y="6" width="12" height="9" rx="2"/><path class="i-line" d="M3 6v-2a3 3 0 0 1 6 0v2"/></g><text class="s-s" x="50" y="65">Own sign-in</text></g>
+  <g transform="translate(214,172)"><rect class="s-box" width="180" height="94" rx="10"/><text class="s-t" x="16" y="28">Recorder app</text><rect class="s-box2" x="16" y="44" width="148" height="32" rx="6"/><g transform="translate(28,52)"><rect class="i-line" y="6" width="12" height="9" rx="2"/><path class="i-line" d="M3 6v-2a3 3 0 0 1 6 0v2"/></g><text class="s-s" x="50" y="65">Own sign-in</text></g>
+  <line class="s-line" x1="418" y1="165" x2="468" y2="165"/><path class="f-tx3" d="M468 159l10 6l-10 6z"/>
+  <text class="s-t" x="496" y="28">With UTMS</text>
+  <text class="s-s" x="496" y="46">one console, one sign-in</text>
+  <rect class="s-win" x="496" y="64" width="344" height="202" rx="12"/>
+  <text class="s-t" x="516" y="91">UTMS</text>
+  <g transform="translate(732,77)"><rect class="i-line" y="6" width="12" height="9" rx="2"/><path class="i-line" d="M3 6v-2a3 3 0 0 1 6 0v2"/></g>
+  <text class="s-s" x="820" y="91" text-anchor="end">Sign in once</text>
+  <line class="s-sep" x1="496" y1="106" x2="840" y2="106"/>
+  <text class="s-t" x="516" y="128">Network</text><text class="s-s" x="516" y="146">switches, routers, firewalls, radios</text><circle class="f-ok" cx="816" cy="131" r="5"/>
+  <line class="s-sep" x1="496" y1="159" x2="840" y2="159"/>
+  <text class="s-t" x="516" y="181">Phones and PBX</text><text class="s-s" x="516" y="199">IP phones and one or more PBXs</text><circle class="f-ok" cx="816" cy="184" r="5"/>
+  <line class="s-sep" x1="496" y1="212" x2="840" y2="212"/>
+  <text class="s-t" x="516" y="234">Call recording</text><text class="s-s" x="516" y="252">recorders and their audio</text><circle class="f-ok" cx="816" cy="237" r="5"/>
+</svg>
+<figcaption>Today each system has its own tool and its own sign-in. UTMS reads them all and shows them in one console.</figcaption>
+</figure>
 <p>UTMS reads these systems and raises alarms. It watches the telecom equipment and does not control plant equipment.</p>
 
 <h2 id="console">What's in the console</h2>
@@ -128,31 +171,288 @@ footer a { color: var(--tx2); margin-right: 14px; }
 
 <h3 id="dashboard">Dashboard</h3>
 <p>The dashboard puts the telephone side and the network side on one page. It shows how many phones (stations) are up, how many network devices are up, whether each call recorder answers, the switch drawn port by port with traffic on each port, the open alarms and the calls in progress.</p>
-<div class="shot"><span class="shot-k">On screen</span><p>The dashboard: 2 of 2 stations up, 1 of 1 network device up, the switch port by port, three open alarms and no call in progress.</p></div>
+<figure>
+<svg viewBox="0 0 860 432" role="img" aria-label="Dashboard sketch: telephone tile with 2 of 2 stations up, network tile with 1 of 1 device up and 5 of 9 ports with a link, Switch 1 drawn port by port with five green and four grey ports, and a list of three open alarms.">
+  <rect class="s-box" x="20" y="12" width="520" height="100" rx="12"/>
+  <text class="s-s" x="40" y="36">Telephone</text>
+  <text class="s-n" x="40" y="74">2 of 2</text><text class="s-b" x="122" y="74">stations up</text><text class="s-s" x="214" y="74">0 with a problem</text>
+  <rect class="f-line" x="40" y="88" width="480" height="6" rx="3"/><rect class="f-ok" x="40" y="88" width="480" height="6" rx="3"/>
+  <rect class="s-box" x="556" y="12" width="284" height="100" rx="12"/>
+  <text class="s-s" x="576" y="36">Network</text>
+  <text class="s-n" x="576" y="74">1 of 1</text><text class="s-b" x="656" y="74">device up</text>
+  <text class="s-s" x="576" y="96">5 of 9 ports with a link</text>
+  <text class="s-s" x="20" y="137">0 calls in progress</text>
+  <circle class="f-ok" cx="152" cy="133" r="4"/><text class="s-s" x="162" y="137">Recorder answering</text>
+  <rect class="s-box" x="20" y="152" width="820" height="118" rx="12"/>
+  <text class="s-t" x="40" y="178">Switch 1</text>
+  <circle class="f-ok" cx="796" cy="174" r="4"/><text class="t-ok" x="806" y="178">Up</text>
+  <g>
+    <rect class="s-box2" x="40" y="194" width="46" height="36" rx="6"/><circle class="f-tx3" cx="51" cy="205" r="4" opacity=".5"/><text class="s-s" x="63" y="250" text-anchor="middle">1</text>
+    <rect class="s-box2" x="96" y="194" width="46" height="36" rx="6"/><circle class="f-ok" cx="107" cy="205" r="4"/><text class="s-s" x="119" y="250" text-anchor="middle">2</text>
+    <rect class="s-box2" x="152" y="194" width="46" height="36" rx="6"/><circle class="f-ok" cx="163" cy="205" r="4"/><text class="s-s" x="175" y="250" text-anchor="middle">3</text>
+    <rect class="s-box2" x="208" y="194" width="46" height="36" rx="6"/><circle class="f-ok" cx="219" cy="205" r="4"/><text class="s-s" x="231" y="250" text-anchor="middle">4</text>
+    <rect class="s-box2" x="264" y="194" width="46" height="36" rx="6"/><circle class="f-ok" cx="275" cy="205" r="4"/><text class="s-s" x="287" y="250" text-anchor="middle">5</text>
+    <rect class="s-box2" x="320" y="194" width="46" height="36" rx="6"/><circle class="f-tx3" cx="331" cy="205" r="4" opacity=".5"/><text class="s-s" x="343" y="250" text-anchor="middle">6</text>
+    <rect class="s-box2" x="376" y="194" width="46" height="36" rx="6"/><circle class="f-ok" cx="387" cy="205" r="4"/><text class="s-s" x="399" y="250" text-anchor="middle">7</text>
+    <rect class="s-box2" x="432" y="194" width="46" height="36" rx="6"/><circle class="f-tx3" cx="443" cy="205" r="4" opacity=".5"/><text class="s-s" x="455" y="250" text-anchor="middle">8</text>
+    <rect class="s-box2" x="488" y="194" width="46" height="36" rx="6"/><circle class="f-tx3" cx="499" cy="205" r="4" opacity=".5"/><text class="s-s" x="511" y="250" text-anchor="middle">SFP</text>
+  </g>
+  <line class="s-sep" x1="560" y1="190" x2="560" y2="256"/>
+  <text class="s-m" x="576" y="202">Port 2</text><text class="s-b" x="636" y="202">Uplink</text><text class="s-m" x="820" y="202" text-anchor="end">162 kbps</text>
+  <text class="s-m" x="576" y="222">Port 3</text><text class="s-b" x="636" y="222">Phone 101</text><text class="s-m" x="820" y="222" text-anchor="end">768 bps</text>
+  <text class="s-m" x="576" y="242">Port 4</text><text class="s-b" x="636" y="242">Phone 102</text><text class="s-m" x="820" y="242" text-anchor="end">682 bps</text>
+  <text class="s-m" x="576" y="262">Port 5</text><text class="s-b" x="636" y="262">Recorder</text><text class="s-m" x="820" y="262" text-anchor="end">1.2 Mbps</text>
+  <rect class="s-box" x="20" y="286" width="820" height="138" rx="12"/>
+  <text class="s-t" x="40" y="312">Open alarms</text><text class="s-s" x="128" y="312">3, newest first</text>
+  <text class="s-s" x="700" y="312" text-anchor="end">Open for</text><text class="s-s" x="720" y="312">State</text>
+  <rect class="p-warn" x="40" y="329" width="62" height="22" rx="11"/><text class="t-warn" x="71" y="344" text-anchor="middle">Major</text>
+  <text class="s-b" x="120" y="344">Switch 1 uplink down</text><text class="s-m" x="700" y="344" text-anchor="end">1 d 23 h</text>
+  <circle class="f-ok" cx="726" cy="340" r="4"/><text class="t-ok" x="736" y="344">Recovered</text>
+  <line class="s-sep" x1="40" y1="356" x2="820" y2="356"/>
+  <rect class="p-warn" x="40" y="361" width="62" height="22" rx="11"/><text class="t-warn" x="71" y="376" text-anchor="middle">Major</text>
+  <text class="s-b" x="120" y="376">Switch 1 port 6 down</text><text class="s-m" x="700" y="376" text-anchor="end">2 d 11 h</text>
+  <circle class="f-bad" cx="726" cy="372" r="4"/><text class="t-bad" x="736" y="376">Raised</text>
+  <line class="s-sep" x1="40" y1="388" x2="820" y2="388"/>
+  <rect class="p-neu" x="40" y="393" width="62" height="22" rx="11"/><text class="t-2" x="71" y="408" text-anchor="middle">Minor</text>
+  <text class="s-b" x="120" y="408">Switch 1 PoE fault on port 6</text><text class="s-m" x="700" y="408" text-anchor="end">27 d 2 h</text>
+  <circle class="f-radio" cx="726" cy="404" r="4"/><text class="t-radio" x="736" y="408">Acknowledged</text>
+</svg>
+<figcaption>The dashboard: 2 of 2 stations up, 1 of 1 network device up, the switch port by port, three open alarms and no call in progress.</figcaption>
+</figure>
 
 <h3 id="alarms">Alarms</h3>
 <p>Operators work from the alarm console. It has tabs for active, acknowledged, cleared, suppressed and flapping alarms, with filters, sorting and bulk acknowledge. A fault that repeats raises the count on the alarm that is already open. Opening an alarm shows the rule and the value that fired it, how often it repeated, what to check first, and its timeline.</p>
-<div class="shot"><span class="shot-k">On screen</span><p>The alarm console with seven active alarms. Each row shows the severity, the state, the device, a summary with what to check, and how long it has been open.</p></div>
+<figure>
+<svg viewBox="0 0 860 380" role="img" aria-label="Alarm console sketch: the Active tab with 7 alarms. Rows show a Critical, two Major and a Minor alarm with state, device, summary and time open. The Critical alarm for PBX A is expanded with what to check first and a timeline from raised to waiting for acknowledgement.">
+  <text class="s-t" x="20" y="28">Active</text><rect class="p-neu" x="70" y="14" width="22" height="20" rx="10"/><text class="s-s" x="81" y="28" text-anchor="middle">7</text>
+  <text class="s-b" x="122" y="28">Acknowledged 2</text>
+  <text class="s-b" x="252" y="28">Cleared 1</text>
+  <text class="s-b" x="344" y="28">Suppressed 0</text>
+  <text class="s-b" x="458" y="28">Flapping 0</text>
+  <line class="s-sep" x1="20" y1="42" x2="840" y2="42"/><rect class="f-acc" x="20" y="40" width="72" height="3" rx="1.5"/>
+  <text class="s-s" x="44" y="70">Severity</text><text class="s-s" x="136" y="70">State</text><text class="s-s" x="270" y="70">Device</text><text class="s-s" x="380" y="70">Summary</text><text class="s-s" x="840" y="70" text-anchor="end">Open</text>
+  <path class="i-line" d="M24 93l4 4l4-4"/>
+  <rect class="p-bad" x="44" y="85" width="72" height="22" rx="11"/><text class="t-bad" x="80" y="100" text-anchor="middle">Critical</text>
+  <circle class="f-bad" cx="140" cy="96" r="4"/><text class="t-bad" x="150" y="100">Raised</text>
+  <text class="s-t" x="270" y="100">PBX A</text><text class="s-b" x="380" y="100">PBX A does not answer ping</text><text class="s-m" x="840" y="100" text-anchor="end">2 h 10 m</text>
+  <rect class="s-box" x="20" y="116" width="820" height="124" rx="10"/>
+  <text class="s-t" x="44" y="144">What to check first</text>
+  <text class="s-b" x="44" y="168">1. Power and cable at PBX A</text>
+  <text class="s-b" x="44" y="190">2. Switch 1 port 7, the link to PBX A</text>
+  <text class="s-m" x="44" y="220">Rule: 5 missed pings · repeated 4 times</text>
+  <line class="s-sep" x1="446" y1="132" x2="446" y2="224"/>
+  <text class="s-t" x="470" y="144">Timeline</text>
+  <line class="s-line" x1="486" y1="186" x2="814" y2="186"/>
+  <circle class="f-bad" cx="486" cy="186" r="5"/><text class="s-m" x="486" y="172" text-anchor="middle">09:12</text><text class="s-s" x="486" y="208" text-anchor="middle">Raised</text>
+  <circle class="f-tx3" cx="580" cy="186" r="5"/><text class="s-m" x="580" y="172" text-anchor="middle">09:13</text><text class="s-s" x="580" y="208" text-anchor="middle">Email sent</text>
+  <circle class="f-tx3" cx="674" cy="186" r="5"/><text class="s-m" x="674" y="172" text-anchor="middle">10:40</text><text class="s-s" x="674" y="208" text-anchor="middle">4th repeat</text>
+  <circle class="m-held" cx="814" cy="186" r="5" style="stroke:var(--tx3)"/><text class="s-m" x="822" y="172" text-anchor="end">now</text><text class="s-s" x="822" y="208" text-anchor="end">Waiting for ack</text>
+  <rect class="p-warn" x="44" y="251" width="72" height="22" rx="11"/><text class="t-warn" x="80" y="266" text-anchor="middle">Major</text>
+  <circle class="f-bad" cx="140" cy="262" r="4"/><text class="t-bad" x="150" y="266">Raised</text>
+  <text class="s-t" x="270" y="266">Switch 1</text><text class="s-b" x="380" y="266">Port 6 has no link</text><text class="s-m" x="840" y="266" text-anchor="end">2 d 11 h</text>
+  <line class="s-sep" x1="20" y1="279" x2="840" y2="279"/>
+  <rect class="p-warn" x="44" y="285" width="72" height="22" rx="11"/><text class="t-warn" x="80" y="300" text-anchor="middle">Major</text>
+  <circle class="f-radio" cx="140" cy="296" r="4"/><text class="t-radio" x="150" y="300">Acknowledged</text>
+  <text class="s-t" x="270" y="300">Switch 1</text><text class="s-b" x="380" y="300">PoE fault on port 6</text><text class="s-m" x="840" y="300" text-anchor="end">27 d 2 h</text>
+  <line class="s-sep" x1="20" y1="313" x2="840" y2="313"/>
+  <rect class="p-neu" x="44" y="319" width="72" height="22" rx="11"/><text class="t-2" x="80" y="334" text-anchor="middle">Minor</text>
+  <circle class="f-ok" cx="140" cy="330" r="4"/><text class="t-ok" x="150" y="334">Recovered</text>
+  <text class="s-t" x="270" y="334">Recorder</text><text class="s-b" x="380" y="334">No answer seen for 5 min</text><text class="s-m" x="840" y="334" text-anchor="end">6 h 14 m</text>
+  <line class="s-sep" x1="20" y1="347" x2="840" y2="347"/>
+  <text class="s-s" x="44" y="370">3 more active alarms</text>
+</svg>
+<figcaption>The alarm console with seven active alarms. Each row shows the severity, the state, the device, a summary with what to check, and how long it has been open.</figcaption>
+</figure>
 
 <h3 id="phones">Phones and PBX</h3>
 <p>The telephone pages show each phone with its registration, whether it answers ping, the switch port that feeds it and its response time. The PBX page shows whether each PBX answers ping, its calls over 24 hours or 7 days, and the extensions registered on it. Where the network capture cannot see something, the page says so.</p>
-<div class="shot"><span class="shot-k">On screen</span><p>The PBX page: one PBX not answering ping, the other with its calls over the last 24 hours.</p></div>
+<figure>
+<svg viewBox="0 0 860 290" role="img" aria-label="PBX sketch: PBX A answers ping and shows 38 calls in 24 hours as small bars; Phone 101 and Phone 102 hang off it, each registered and answering ping. PBX B does not answer ping, and the page says the registration of its phones cannot be confirmed.">
+  <path class="s-line" d="M220 96V124M115 124H325M115 124V150M325 124V150"/>
+  <g transform="translate(100,16)"><rect class="s-box" width="240" height="80" rx="10"/>
+    <text class="s-t" x="16" y="26">PBX A</text>
+    <circle class="f-ok" cx="21" cy="45" r="4"/><text class="t-ok" x="31" y="49">Answers ping</text>
+    <text class="s-s" x="16" y="70">38 calls in 24 h</text>
+    <g class="f-acc"><rect x="138" y="56" width="5" height="10" rx="1"/><rect x="147" y="60" width="5" height="6" rx="1"/><rect x="156" y="52" width="5" height="14" rx="1"/><rect x="165" y="44" width="5" height="22" rx="1"/><rect x="174" y="48" width="5" height="18" rx="1"/><rect x="183" y="36" width="5" height="30" rx="1"/><rect x="192" y="40" width="5" height="26" rx="1"/><rect x="201" y="50" width="5" height="16" rx="1"/><rect x="210" y="46" width="5" height="20" rx="1"/><rect x="219" y="54" width="5" height="12" rx="1"/></g>
+  </g>
+  <g transform="translate(30,150)"><rect class="s-box" width="170" height="124" rx="10"/>
+    <g transform="translate(16,14)"><rect class="i-line" y="9" width="40" height="19" rx="4"/><path class="i-line" d="M3 9v-4a3 3 0 0 1 3-3h28a3 3 0 0 1 3 3v4"/><rect class="i-line" x="6" y="14" width="13" height="8" rx="1.5"/><g class="f-tx3"><circle cx="26" cy="14" r="1.3"/><circle cx="31" cy="14" r="1.3"/><circle cx="36" cy="14" r="1.3"/><circle cx="26" cy="19" r="1.3"/><circle cx="31" cy="19" r="1.3"/><circle cx="36" cy="19" r="1.3"/><circle cx="26" cy="24" r="1.3"/><circle cx="31" cy="24" r="1.3"/><circle cx="36" cy="24" r="1.3"/></g></g>
+    <text class="s-t" x="68" y="36">Phone 101</text>
+    <circle class="f-ok" cx="22" cy="68" r="4"/><text class="s-b" x="34" y="72">Registered</text>
+    <circle class="f-ok" cx="22" cy="92" r="4"/><text class="s-b" x="34" y="96">Answers ping</text>
+    <text class="s-m" x="16" y="114">Port 3 · 4 ms</text>
+  </g>
+  <g transform="translate(240,150)"><rect class="s-box" width="170" height="124" rx="10"/>
+    <g transform="translate(16,14)"><rect class="i-line" y="9" width="40" height="19" rx="4"/><path class="i-line" d="M3 9v-4a3 3 0 0 1 3-3h28a3 3 0 0 1 3 3v4"/><rect class="i-line" x="6" y="14" width="13" height="8" rx="1.5"/><g class="f-tx3"><circle cx="26" cy="14" r="1.3"/><circle cx="31" cy="14" r="1.3"/><circle cx="36" cy="14" r="1.3"/><circle cx="26" cy="19" r="1.3"/><circle cx="31" cy="19" r="1.3"/><circle cx="36" cy="19" r="1.3"/><circle cx="26" cy="24" r="1.3"/><circle cx="31" cy="24" r="1.3"/><circle cx="36" cy="24" r="1.3"/></g></g>
+    <text class="s-t" x="68" y="36">Phone 102</text>
+    <circle class="f-ok" cx="22" cy="68" r="4"/><text class="s-b" x="34" y="72">Registered</text>
+    <circle class="f-ok" cx="22" cy="92" r="4"/><text class="s-b" x="34" y="96">Answers ping</text>
+    <text class="s-m" x="16" y="114">Port 4 · 5 ms</text>
+  </g>
+  <g transform="translate(520,16)"><rect class="s-box-bad" width="240" height="80" rx="10"/>
+    <text class="s-t" x="16" y="26">PBX B</text>
+    <circle class="f-bad" cx="21" cy="45" r="4"/><text class="t-bad" x="31" y="49">No answer to ping</text>
+    <text class="s-s" x="16" y="70">Calls in 24 h: no data</text>
+  </g>
+  <line class="s-dash" x1="640" y1="96" x2="640" y2="150"/>
+  <rect class="s-dash" x="450" y="150" width="380" height="124" rx="10"/>
+  <text class="s-t" x="640" y="196" text-anchor="middle">Phones on PBX B</text>
+  <text class="s-b" x="640" y="220" text-anchor="middle">Registration cannot be confirmed</text>
+  <text class="s-b" x="640" y="240" text-anchor="middle">while PBX B does not answer</text>
+</svg>
+<figcaption>The PBX page: one PBX not answering ping, the other with its calls over the last 24 hours.</figcaption>
+</figure>
 
 <h3 id="recordings">Call recordings</h3>
 <p>Calls are recorded from the network, without touching the phones. A call between two phones shows up as one row with the caller and the callee together. Playback is in stereo, side 1 on the left and side 2 on the right, with a mono switch and a mute for each side. A call in progress can be listened to live with the same controls. Each file is checked when it reaches the archive. Only authorised reviewers can play recordings, and each play, download and live listen is logged.</p>
-<div class="shot"><span class="shot-k">On screen</span><p>Call recordings, with a call between two phones open in the player. The banner at the top says playback is restricted and logged.</p></div>
+<figure>
+<svg viewBox="0 0 860 300" role="img" aria-label="Recording player sketch: a call from Phone 101 to Phone 102 open in a stereo player. Side 1 and side 2 have their own waveform in two colours and their own mute toggle, with a stereo or mono switch, and a note that every play is logged.">
+  <rect class="s-box" x="20" y="12" width="820" height="44" rx="10"/>
+  <text class="s-t" x="40" y="39">Phone 101 → Phone 102</text>
+  <text class="s-s" x="262" y="39">Recorder</text>
+  <text class="s-m" x="360" y="39">1 Dec, 12:29</text>
+  <text class="s-m" x="500" y="39">00:00:59</text>
+  <circle class="f-ok" cx="640" cy="35" r="4"/><text class="s-s" x="650" y="39">Completed, file checked</text>
+  <rect class="s-box2" x="20" y="68" width="820" height="220" rx="12"/>
+  <text class="s-t" x="40" y="96">Player</text>
+  <g transform="translate(686,84)"><rect class="i-line" y="6" width="12" height="9" rx="2"/><path class="i-line" d="M3 6v-2a3 3 0 0 1 6 0v2"/></g>
+  <text class="s-s" x="820" y="96" text-anchor="end">Every play is logged</text>
+  <text class="s-t" x="40" y="132">Side 1</text><text class="s-s" x="40" y="150">Phone 101, left</text>
+  <rect class="s-box2" x="150" y="122" width="84" height="28" rx="6"/><path class="i-line" d="M162 132h3l5-4v12l-5-4h-3z"/><text class="s-s" x="178" y="140">Mute</text>
+  <rect class="s-box" x="250" y="112" width="570" height="48" rx="8"/>
+  <path class="w1" d="M262 133 v6M268 132 v8M274 124 v24M280 130 v12M286 125 v22M292 127 v18M298 130 v12M304 125 v22M310 131 v10M316 126 v20M322 130 v12M328 130 v12M334 126 v20M340 122 v28M346 130 v12M352 129 v14M358 124 v24M364 121 v30M370 125 v22M376 127 v18M382 120 v32M388 130 v12M394 122 v28M400 131 v10M406 133 v6M412 134.5 v3M418 134.5 v3M424 134.5 v3"/>
+  <path class="w1 dim" d="M430 134.5 v3M436 134.5 v3M442 134.5 v3M448 134.5 v3M454 134.5 v3M460 134.5 v3M466 134.5 v3M472 134.5 v3M478 134.5 v3M484 134.5 v3M490 134.5 v3M496 134.5 v3M502 134.5 v3M508 134.5 v3M514 134.5 v3M520 134.5 v3M526 134.5 v3M532 134.5 v3M538 134.5 v3M544 134.5 v3M550 134.5 v3M556 134.5 v3M562 133 v6M568 130 v12M574 122 v28M580 129 v14M586 125 v22M592 124 v24M598 127 v18M604 125 v22M610 130 v12M616 130 v12M622 129 v14M628 124 v24M634 126 v20M640 128 v16M646 125 v22M652 129 v14M658 133 v6M664 134.5 v3M670 134.5 v3M676 134.5 v3M682 134.5 v3M688 134.5 v3M694 134.5 v3M700 134.5 v3M706 134.5 v3M712 134.5 v3M718 134.5 v3M724 134.5 v3M730 134.5 v3M736 134.5 v3M742 134.5 v3M748 134.5 v3M754 134.5 v3M760 134.5 v3M766 134.5 v3M772 134.5 v3M778 134.5 v3M784 134.5 v3M790 134.5 v3M796 134.5 v3M802 134.5 v3M808 134.5 v3"/>
+  <text class="s-t" x="40" y="188">Side 2</text><text class="s-s" x="40" y="206">Phone 102, right</text>
+  <rect class="s-box2" x="150" y="178" width="84" height="28" rx="6"/><path class="i-line" d="M162 188h3l5-4v12l-5-4h-3z"/><text class="s-s" x="178" y="196">Mute</text>
+  <rect class="s-box" x="250" y="168" width="570" height="48" rx="8"/>
+  <path class="w2" d="M262 190.5 v3M268 190.5 v3M274 190.5 v3M280 190.5 v3M286 190.5 v3M292 190.5 v3M298 190.5 v3M304 190.5 v3M310 190.5 v3M316 190.5 v3M322 190.5 v3M328 190.5 v3M334 190.5 v3M340 190.5 v3M346 190.5 v3M352 190.5 v3M358 190.5 v3M364 190.5 v3M370 190.5 v3M376 190.5 v3M382 190.5 v3M388 190.5 v3M394 190.5 v3M400 190.5 v3M406 190.5 v3M412 190.5 v3M418 190.5 v3M424 187 v10"/>
+  <path class="w2 dim" d="M430 184 v16M436 184 v16M442 181 v22M448 181 v22M454 177 v30M460 179 v26M466 184 v16M472 176 v32M478 186 v12M484 182 v20M490 179 v26M496 185 v14M502 182 v20M508 187 v10M514 180 v24M520 179 v26M526 181 v22M532 177 v30M538 186 v12M544 188 v8M550 190.5 v3M556 190.5 v3M562 190.5 v3M568 190.5 v3M574 190.5 v3M580 190.5 v3M586 190.5 v3M592 190.5 v3M598 190.5 v3M604 190.5 v3M610 190.5 v3M616 190.5 v3M622 190.5 v3M628 190.5 v3M634 190.5 v3M640 190.5 v3M646 190.5 v3M652 190.5 v3M658 190.5 v3M664 190.5 v3M670 190.5 v3M676 188 v8M682 184 v16M688 182 v20M694 178 v28M700 177 v30M706 182 v20M712 180 v24M718 186 v12M724 179 v26M730 180 v24M736 176 v32M742 178 v28M748 184 v16M754 183 v18M760 180 v24M766 187 v10M772 182 v20M778 185 v14M784 186 v12M790 186 v12M796 179 v26M802 188 v8M808 189 v6"/>
+  <line class="s-head" x1="428" y1="106" x2="428" y2="222"/>
+  <circle class="f-acc" cx="58" cy="252" r="18"/><path class="f-surf" d="M52 243l14 9l-14 9z"/>
+  <text class="s-m" x="88" y="256">00:00:21 / 00:00:59</text>
+  <rect class="s-box2" x="250" y="238" width="140" height="28" rx="6"/><rect class="s-box" x="251" y="239" width="69" height="26" rx="5"/>
+  <text class="s-b1" x="285" y="256" text-anchor="middle">Stereo</text><text class="s-s" x="355" y="256" text-anchor="middle">Mono</text>
+  <text class="s-s" x="406" y="256">Side 1 left, side 2 right</text>
+  <rect class="s-box2" x="720" y="238" width="100" height="28" rx="6"/><text class="s-b1" x="770" y="256" text-anchor="middle">Download</text>
+</svg>
+<figcaption>Call recordings, with a call between two phones open in the player. Each side has its own track and mute, and every play is logged.</figcaption>
+</figure>
 
 <h3 id="call">Calling a phone from the console</h3>
 <p>From the call recordings page, an authorised user can call a phone on site through the PBX. They pick the site, the PBX and the phone, and the list shows whether each phone is up. The call uses the computer's microphone and speaker. It is recorded like any other call and logged under the name of the person who placed it. Calling needs its own permission, which administrators have by default.</p>
-<div class="shot"><span class="shot-k">On screen</span><p>The call dialog, with no call placed.</p></div>
+<figure>
+<svg viewBox="0 0 860 300" role="img" aria-label="Call dialog sketch: pick Site 1 and PBX A, choose Phone 101 from a list where both phones are up, press Call. The call goes through PBX A and Phone 101 rings.">
+  <rect class="s-box2" x="20" y="12" width="480" height="276" rx="12"/>
+  <text class="s-t" x="40" y="42">Call a phone</text>
+  <text class="s-s" x="40" y="60">Through the site's PBX, with this computer's microphone and speaker</text>
+  <text class="s-s" x="40" y="92">Site</text>
+  <rect class="s-box" x="40" y="100" width="200" height="32" rx="6"/><text class="s-b1" x="52" y="121">Site 1</text><path class="i-line" d="M218 113l5 5l5-5"/>
+  <text class="s-s" x="260" y="92">PBX</text>
+  <rect class="s-box" x="260" y="100" width="220" height="32" rx="6"/><text class="s-b1" x="272" y="121">PBX A</text><path class="i-line" d="M458 113l5 5l5-5"/>
+  <text class="s-s" x="40" y="156">Phone</text>
+  <rect class="s-box2" x="40" y="164" width="440" height="72" rx="6"/>
+  <path class="f-s2" d="M41 200V171a6 6 0 0 1 6-6H473a6 6 0 0 1 6 6V200z"/>
+  <line class="s-sep" x1="40" y1="200" x2="480" y2="200"/>
+  <text class="s-b1" x="56" y="187">101</text><text class="s-b" x="100" y="187">Phone 101</text><circle class="f-ok" cx="436" cy="183" r="4"/><text class="s-s" x="446" y="187">Up</text>
+  <text class="s-b1" x="56" y="223">102</text><text class="s-b" x="100" y="223">Phone 102</text><circle class="f-ok" cx="436" cy="219" r="4"/><text class="s-s" x="446" y="223">Up</text>
+  <rect class="f-acc" x="40" y="248" width="88" height="30" rx="6"/><text class="t-on" x="84" y="268" text-anchor="middle">Call</text>
+  <text class="s-s" x="142" y="268">Recorded, and logged under your name</text>
+  <line class="s-line" x1="500" y1="150" x2="536" y2="150"/>
+  <rect class="s-box" x="536" y="130" width="84" height="40" rx="8"/><text class="s-t" x="578" y="155" text-anchor="middle">PBX A</text>
+  <line class="s-line" x1="620" y1="150" x2="652" y2="150"/><path class="f-tx3" d="M652 144l10 6l-10 6z"/>
+  <g transform="translate(672,72)">
+    <rect class="s-box" x="0" y="30" width="150" height="96" rx="12"/>
+    <rect class="s-box2" x="6" y="12" width="138" height="26" rx="13"/>
+    <rect class="s-box2" x="14" y="52" width="76" height="28" rx="4"/><text class="s-s" x="52" y="71" text-anchor="middle">Phone 101</text>
+    <g class="f-tx3"><circle cx="106" cy="56" r="3.5"/><circle cx="119" cy="56" r="3.5"/><circle cx="132" cy="56" r="3.5"/><circle cx="106" cy="69" r="3.5"/><circle cx="119" cy="69" r="3.5"/><circle cx="132" cy="69" r="3.5"/><circle cx="106" cy="82" r="3.5"/><circle cx="119" cy="82" r="3.5"/><circle cx="132" cy="82" r="3.5"/><circle cx="106" cy="95" r="3.5"/><circle cx="119" cy="95" r="3.5"/><circle cx="132" cy="95" r="3.5"/></g>
+    <rect class="f-line" x="14" y="92" width="76" height="6" rx="3"/><rect class="f-line" x="14" y="106" width="50" height="6" rx="3"/>
+    <path class="i-line" d="M150 4a12 12 0 0 1 8 10M158 -4a22 22 0 0 1 12 18"/>
+    <path class="i-line" d="M0 4a12 12 0 0 0 -8 10M-8 -4a22 22 0 0 0 -12 18"/>
+    <text class="s-t" x="75" y="152" text-anchor="middle">Phone 101 is ringing</text>
+    <text class="s-s" x="75" y="170" text-anchor="middle">Up, registered on PBX A</text>
+  </g>
+</svg>
+<figcaption>The call dialog: pick the site, the PBX and a phone that is up, and the phone on site rings.</figcaption>
+</figure>
 
 <h3 id="assistant">Assistant</h3>
 <p>The assistant answers questions about alarms, devices, sites, and the time taken to acknowledge and repair faults, using live UTMS data. It cannot acknowledge, clear or change anything. It runs as the person asking, so it sees only what they may see, and it lists the data it read under each answer. Conversations are kept for review, and two misuse decisions in 30 days suspend a user's chat.</p>
-<div class="shot"><span class="shot-k">On screen</span><p>The assistant review page that administrators use: 9 questions today, 2 open flags, and the transcript chain intact.</p></div>
+<figure>
+<svg viewBox="0 0 860 284" role="img" aria-label="Assistant sketch: a user asks what's down right now. The answer lists PBX A not answering ping and Switch 1 port 6 with no link, and names the live data it read: active alarms, device status and site summary. Side notes say the assistant is read-only and the conversation is logged for review.">
+  <rect class="s-box-acc" x="520" y="14" width="320" height="42" rx="21"/>
+  <text class="s-t" x="542" y="40">What's down right now?</text>
+  <text class="s-s" x="20" y="84">Assistant</text>
+  <rect class="s-box" x="20" y="94" width="620" height="176" rx="14"/>
+  <text class="s-t" x="40" y="124">Two things are down at Site 1.</text>
+  <circle class="f-bad" cx="46" cy="148" r="4"/><text class="s-b" x="58" y="152">PBX A does not answer ping, since 09:12. Critical.</text>
+  <circle class="f-warn" cx="46" cy="172" r="4"/><text class="s-b" x="58" y="176">Switch 1 port 6 has no link, since 29 Nov. Major.</text>
+  <text class="s-b" x="40" y="200">Everything else at Site 1 is up.</text>
+  <line class="s-sep" x1="40" y1="216" x2="620" y2="216"/>
+  <text class="s-s" x="40" y="247">Read from live data</text>
+  <rect class="s-box2" x="168" y="232" width="104" height="22" rx="11"/><text class="s-s" x="220" y="247" text-anchor="middle">Active alarms</text>
+  <rect class="s-box2" x="282" y="232" width="104" height="22" rx="11"/><text class="s-s" x="334" y="247" text-anchor="middle">Device status</text>
+  <rect class="s-box2" x="396" y="232" width="104" height="22" rx="11"/><text class="s-s" x="448" y="247" text-anchor="middle">Site summary</text>
+  <rect class="s-box2" x="664" y="94" width="176" height="80" rx="10"/>
+  <g transform="translate(680,108)"><circle class="i-line" cx="8" cy="8" r="7"/><path class="i-line" d="M8 5v4M8 11.5v.5"/></g>
+  <text class="s-t" x="704" y="121">Read-only</text>
+  <text class="s-s" x="680" y="146">cannot acknowledge,</text>
+  <text class="s-s" x="680" y="162">clear or change anything</text>
+  <rect class="s-box2" x="664" y="188" width="176" height="82" rx="10"/>
+  <g transform="translate(680,202)"><rect class="i-line" x="1" y="1" width="14" height="16" rx="2"/><path class="i-line" d="M4 7h8M4 11h8M4 15h5"/></g>
+  <text class="s-t" x="704" y="216">Logged for review</text>
+  <text class="s-s" x="680" y="240">kept 180 days, chained</text>
+  <text class="s-s" x="680" y="256">so a change is detected</text>
+</svg>
+<figcaption>The assistant answers from live data and lists what it read. Every conversation is kept for administrators to review.</figcaption>
+</figure>
 
 <h3 id="health">System health and maintenance windows</h3>
 <p>UTMS watches its own parts. System health shows each component with its state and how many devices are sending data. A device that goes silent shows as no data, never as healthy. During planned work, a maintenance window holds back notifications for the alarms it covers, but the downtime still counts in availability. Alarms still open when the window ends are raised again. Notifications go out by email or webhook and escalate until someone acknowledges.</p>
-<div class="shot"><span class="shot-k">On screen</span><p>System health: each UTMS component with its state, and 6 of 7 devices sending data.</p></div>
+<figure>
+<svg viewBox="0 0 860 330" role="img" aria-label="Health sketch: six UTMS components all running, 6 of 7 devices sending data and one silent device shown as no data. Next to it, a week strip with Thursday picked and a night from 18:00 to 06:00 where a maintenance window from 22:00 to 02:00 is shaded: an alarm inside the window sends no notification, and one still open at the end is raised again.">
+  <rect class="s-box" x="20" y="12" width="400" height="306" rx="12"/>
+  <text class="s-t" x="40" y="42">System health</text>
+  <line class="s-sep" x1="20" y1="56" x2="420" y2="56"/>
+  <circle class="f-ok" cx="46" cy="78" r="4"/><text class="s-b" x="60" y="82">Collector</text><text class="t-ok" x="400" y="82" text-anchor="end">Running</text>
+  <line class="s-sep" x1="40" y1="94" x2="400" y2="94"/>
+  <circle class="f-ok" cx="46" cy="108" r="4"/><text class="s-b" x="60" y="112">Ingestor</text><text class="t-ok" x="400" y="112" text-anchor="end">Running</text>
+  <line class="s-sep" x1="40" y1="124" x2="400" y2="124"/>
+  <circle class="f-ok" cx="46" cy="138" r="4"/><text class="s-b" x="60" y="142">Alarm engine</text><text class="t-ok" x="400" y="142" text-anchor="end">Running</text>
+  <line class="s-sep" x1="40" y1="154" x2="400" y2="154"/>
+  <circle class="f-ok" cx="46" cy="168" r="4"/><text class="s-b" x="60" y="172">Notifier</text><text class="t-ok" x="400" y="172" text-anchor="end">Running</text>
+  <line class="s-sep" x1="40" y1="184" x2="400" y2="184"/>
+  <circle class="f-ok" cx="46" cy="198" r="4"/><text class="s-b" x="60" y="202">Web console</text><text class="t-ok" x="400" y="202" text-anchor="end">Running</text>
+  <line class="s-sep" x1="40" y1="214" x2="400" y2="214"/>
+  <circle class="f-ok" cx="46" cy="228" r="4"/><text class="s-b" x="60" y="232">Database</text><text class="t-ok" x="400" y="232" text-anchor="end">Running</text>
+  <line class="s-sep" x1="20" y1="252" x2="420" y2="252"/>
+  <text class="s-b1" x="40" y="278">Devices sending data</text><text class="s-t" x="400" y="278" text-anchor="end">6 of 7</text>
+  <circle class="f-tx3" cx="46" cy="296" r="4" opacity=".5"/><text class="s-s" x="60" y="300">1 silent device shows as no data</text>
+  <rect class="s-box" x="440" y="12" width="400" height="306" rx="12"/>
+  <text class="s-t" x="460" y="42">Maintenance window</text><text class="s-s" x="820" y="42" text-anchor="end">Switch 1 firmware</text>
+  <line class="s-sep" x1="440" y1="56" x2="840" y2="56"/>
+  <g text-anchor="middle">
+    <rect class="s-box2" x="460" y="70" width="46" height="44" rx="6"/><text class="s-s" x="483" y="88">Mon</text><text class="s-b1" x="483" y="106">30</text>
+    <rect class="s-box2" x="512" y="70" width="46" height="44" rx="6"/><text class="s-s" x="535" y="88">Tue</text><text class="s-b1" x="535" y="106">1</text>
+    <rect class="s-box2" x="564" y="70" width="46" height="44" rx="6"/><text class="s-s" x="587" y="88">Wed</text><text class="s-b1" x="587" y="106">2</text>
+    <rect class="a-soft" x="616" y="70" width="46" height="44" rx="6"/><text class="s-s" x="639" y="88">Thu</text><text class="s-b1" x="639" y="106">3</text>
+    <rect class="s-box2" x="668" y="70" width="46" height="44" rx="6"/><text class="s-s" x="691" y="88">Fri</text><text class="s-b1" x="691" y="106">4</text>
+    <rect class="s-box2" x="720" y="70" width="46" height="44" rx="6"/><text class="s-s" x="743" y="88">Sat</text><text class="s-b1" x="743" y="106">5</text>
+    <rect class="s-box2" x="772" y="70" width="46" height="44" rx="6"/><text class="s-s" x="795" y="88">Sun</text><text class="s-b1" x="795" y="106">6</text>
+  </g>
+  <text class="s-s" x="460" y="146">Thu 3, night</text>
+  <text class="t-acc" x="640" y="146" text-anchor="middle">Notifications held</text>
+  <rect class="s-box2" x="460" y="156" width="360" height="40" rx="6"/>
+  <rect class="a-soft" x="580" y="156" width="120" height="40"/>
+  <line class="s-sep" x1="520" y1="156" x2="520" y2="196"/><line class="s-sep" x1="640" y1="156" x2="640" y2="196"/><line class="s-sep" x1="760" y1="156" x2="760" y2="196"/>
+  <circle class="m-held" cx="615" cy="176" r="6"/>
+  <circle class="f-bad" cx="712" cy="176" r="6"/>
+  <text class="s-m" x="460" y="214">18:00</text><text class="s-m" x="580" y="214" text-anchor="middle">22:00</text><text class="s-m" x="640" y="214" text-anchor="middle">00:00</text><text class="s-m" x="700" y="214" text-anchor="middle">02:00</text><text class="s-m" x="820" y="214" text-anchor="end">06:00</text>
+  <circle class="m-held" cx="466" cy="244" r="6"/><text class="s-b" x="482" y="248">Alarm in the window: no notification</text>
+  <circle class="f-bad" cx="466" cy="270" r="6"/><text class="s-b" x="482" y="274">Still open at the end: raised again</text>
+  <rect class="a-soft" x="460" y="288" width="12" height="12" rx="2"/><text class="s-b" x="482" y="299">Downtime still counts in availability</text>
+</svg>
+<figcaption>System health: each UTMS component with its state, and 6 of 7 devices sending data. Next to it, a maintenance window holds back notifications during planned work.</figcaption>
+</figure>
 
 <h2 id="people">What it means for the people who run the site</h2>
 <div class="tw"><table>
@@ -168,7 +468,45 @@ footer a { color: var(--tx2); margin-right: 14px; }
 
 <h2 id="roles">Roles and audit</h2>
 <p>Access follows roles. Three are built in: Administrator, Manager and Operator. Administrators can add more, and a user with no role has no access. The server checks the permission on every request, and the menu follows the same permissions.</p>
-<div class="shot"><span class="shot-k">On screen</span><p>The built-in roles: Administrator (29 permissions), Manager (21) and Operator (19).</p></div>
+<figure>
+<svg viewBox="0 0 860 280" role="img" aria-label="Roles and audit sketch: three built-in role cards, Administrator with 29 permissions, Manager with 21 and Operator with 19. Next to them, an audit log with a lock icon lists who did what, such as an operator acknowledging an alarm and an administrator calling Phone 101. Entries can be added but never edited or deleted.">
+  <text class="s-t" x="20" y="30">Built-in roles</text>
+  <g transform="translate(20,46)"><rect class="s-box" width="124" height="134" rx="10"/>
+    <g transform="translate(16,16)"><circle class="i-line" cx="12" cy="8" r="6"/><path class="i-line" d="M1 28a11 10 0 0 1 22 0"/></g>
+    <text class="s-t" x="16" y="72">Administrator</text><text class="s-s" x="16" y="94">29 permissions</text>
+    <rect class="f-line" x="16" y="108" width="92" height="6" rx="3"/><rect class="f-tx3" x="16" y="108" width="92" height="6" rx="3"/>
+  </g>
+  <g transform="translate(156,46)"><rect class="s-box" width="124" height="134" rx="10"/>
+    <g transform="translate(16,16)"><circle class="i-line" cx="12" cy="8" r="6"/><path class="i-line" d="M1 28a11 10 0 0 1 22 0"/></g>
+    <text class="s-t" x="16" y="72">Manager</text><text class="s-s" x="16" y="94">21 permissions</text>
+    <rect class="f-line" x="16" y="108" width="92" height="6" rx="3"/><rect class="f-tx3" x="16" y="108" width="67" height="6" rx="3"/>
+  </g>
+  <g transform="translate(292,46)"><rect class="s-box" width="124" height="134" rx="10"/>
+    <g transform="translate(16,16)"><circle class="i-line" cx="12" cy="8" r="6"/><path class="i-line" d="M1 28a11 10 0 0 1 22 0"/></g>
+    <text class="s-t" x="16" y="72">Operator</text><text class="s-s" x="16" y="94">19 permissions</text>
+    <rect class="f-line" x="16" y="108" width="92" height="6" rx="3"/><rect class="f-tx3" x="16" y="108" width="60" height="6" rx="3"/>
+  </g>
+  <text class="s-s" x="20" y="212">Administrators can add more roles.</text>
+  <text class="s-s" x="20" y="232">A user with no role has no access.</text>
+  <text class="s-s" x="20" y="252">The server checks every request.</text>
+  <rect class="s-box" x="440" y="12" width="400" height="256" rx="12"/>
+  <g transform="translate(460,27)"><rect class="i-acc" x="0" y="7" width="14" height="11" rx="2"/><path class="i-acc" d="M3.5 7v-2.5a3.5 3.5 0 0 1 7 0v2.5"/></g>
+  <text class="s-t" x="484" y="43">Audit log</text><text class="s-s" x="820" y="43" text-anchor="end">append only</text>
+  <line class="s-sep" x1="440" y1="58" x2="840" y2="58"/>
+  <text class="s-m" x="460" y="84">09:41</text><text class="s-b1" x="510" y="84">Operator</text><text class="s-b" x="612" y="84">acknowledged an alarm</text>
+  <line class="s-sep" x1="460" y1="97" x2="820" y2="97"/>
+  <text class="s-m" x="460" y="114">10:02</text><text class="s-b1" x="510" y="114">Manager</text><text class="s-b" x="612" y="114">played a recording</text>
+  <line class="s-sep" x1="460" y1="127" x2="820" y2="127"/>
+  <text class="s-m" x="460" y="144">10:15</text><text class="s-b1" x="510" y="144">Administrator</text><text class="s-b" x="612" y="144">called Phone 101</text>
+  <line class="s-sep" x1="460" y1="157" x2="820" y2="157"/>
+  <text class="s-m" x="460" y="174">10:30</text><text class="s-b1" x="510" y="174">Administrator</text><text class="s-b" x="612" y="174">edited Switch 1, old values kept</text>
+  <line class="s-sep" x1="460" y1="187" x2="820" y2="187"/>
+  <text class="s-m" x="460" y="204">11:05</text><text class="s-b1" x="510" y="204">Manager</text><text class="s-b" x="612" y="204">asked the assistant</text>
+  <line class="s-sep" x1="440" y1="224" x2="840" y2="224"/>
+  <text class="s-s" x="460" y="250">Entries can be added, never edited or deleted</text>
+</svg>
+<figcaption>The built-in roles: Administrator (29 permissions), Manager (21) and Operator (19). The audit log keeps who did what.</figcaption>
+</figure>
 <p>UTMS keeps a record of who did what:</p>
 <ul>
 <li>The application can write to the audit log but cannot edit or delete it.</li>

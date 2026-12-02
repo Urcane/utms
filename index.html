@@ -55,12 +55,32 @@ a { color: var(--acc); }
 .small-link a { font-weight: 600; }
 footer { border-top: 1px solid var(--line); margin-top: 64px; padding: 20px 0 40px; font-size: 13px; color: var(--tx3); }
 footer a { color: var(--tx2); margin-right: 14px; }
+figure { margin: 24px 0 28px; background: var(--surf); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+figure svg { width: 100%; height: auto; display: block; }
+figcaption { margin-top: 12px; font-size: 14px; color: var(--tx3); }
+/* svg tokens */
+.s-box { fill: var(--surf2); stroke: var(--line); stroke-width: 1.5; }
+.s-box2 { fill: var(--surf); stroke: var(--line); stroke-width: 1.5; }
+.s-win { fill: var(--surf); stroke: var(--acc); stroke-width: 1.5; }
+.s-t { fill: var(--tx1); font: 500 14px "Segoe UI", system-ui, sans-serif; }
+.s-s { fill: var(--tx3); font: 12px "Segoe UI", system-ui, sans-serif; }
+.s-b { fill: var(--tx2); font: 13px "Segoe UI", system-ui, sans-serif; }
+.s-n { fill: var(--tx1); font: 600 26px "Segoe UI", system-ui, sans-serif; }
+.s-line { stroke: var(--tx3); stroke-width: 1.5; fill: none; }
+.s-sep { stroke: var(--line); stroke-width: 1; fill: none; }
+.f-ok { fill: var(--ok); } .f-tx3 { fill: var(--tx3); }
+.t-2 { fill: var(--tx2); font: 500 12px "Segoe UI", system-ui, sans-serif; }
+.p-neu { fill: var(--surf2); stroke: var(--line); stroke-width: 1; }
+.i-line { stroke: var(--tx2); stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 860px) { nav.toc { display: none; } }
 @media (max-width: 640px) {
   h1 { font-size: 27px; margin-top: 32px; }
   h2 { font-size: 21px; margin-top: 44px; }
   nav.toc { display: none; }
   .cards { grid-template-columns: 1fr; }
+  figure { padding: 12px; overflow-x: auto; }
+  figure svg { min-width: 640px; }
+  figcaption { position: sticky; left: 0; }
 }
 </style>
 </head>
@@ -72,6 +92,42 @@ footer a { color: var(--tx2); margin-right: 14px; }
 <h1>Exctel UTMS</h1>
 <p class="lead">UTMS, the Unified Telecom Monitoring System, watches the telecom equipment on an industrial site: network switches and routers, IP phones, the PBX and the call recorders. It shows all of it in one web console, turns a fault into an alarm with what to check first, and records calls from the network.</p>
 <p class="note">Everything described on these pages runs in production today.</p>
+
+<figure>
+<svg viewBox="0 0 860 312" role="img" aria-label="Site equipment feeding one console: Switch 1, Phone 101 and Phone 102, PBX A and the recorder are each read by UTMS, and the console shows 2 of 2 phones up, 1 of 1 network device up, PBX A and the recorder answering, and one open alarm.">
+  <g transform="translate(20,20)"><rect class="s-box" width="250" height="56" rx="10"/>
+    <g transform="translate(16,16)"><rect class="i-line" width="44" height="24" rx="3"/><g class="f-tx3"><rect x="6" y="9" width="6" height="6" rx="1"/><rect x="15" y="9" width="6" height="6" rx="1"/><rect x="24" y="9" width="6" height="6" rx="1"/><rect x="33" y="9" width="6" height="6" rx="1"/></g></g>
+    <text class="s-t" x="76" y="25">Switch 1</text><text class="s-s" x="76" y="42">network, port by port</text><circle class="f-ok" cx="232" cy="28" r="5"/></g>
+  <g transform="translate(20,92)"><rect class="s-box" width="250" height="56" rx="10"/>
+    <g transform="translate(18,14)"><rect class="i-line" y="9" width="40" height="19" rx="4"/><path class="i-line" d="M3 9v-4a3 3 0 0 1 3-3h28a3 3 0 0 1 3 3v4"/><rect class="i-line" x="6" y="14" width="13" height="8" rx="1.5"/><g class="f-tx3"><circle cx="26" cy="14" r="1.3"/><circle cx="31" cy="14" r="1.3"/><circle cx="36" cy="14" r="1.3"/><circle cx="26" cy="19" r="1.3"/><circle cx="31" cy="19" r="1.3"/><circle cx="36" cy="19" r="1.3"/><circle cx="26" cy="24" r="1.3"/><circle cx="31" cy="24" r="1.3"/><circle cx="36" cy="24" r="1.3"/></g></g>
+    <text class="s-t" x="76" y="25">Phone 101, Phone 102</text><text class="s-s" x="76" y="42">IP phones</text><circle class="f-ok" cx="232" cy="28" r="5"/></g>
+  <g transform="translate(20,164)"><rect class="s-box" width="250" height="56" rx="10"/>
+    <g transform="translate(16,12)"><rect class="i-line" width="44" height="14" rx="3"/><rect class="i-line" y="18" width="44" height="14" rx="3"/><g class="f-tx3"><circle cx="36" cy="7" r="2"/><circle cx="36" cy="25" r="2"/></g><path class="i-line" d="M7 7h14M7 25h14"/></g>
+    <text class="s-t" x="76" y="25">PBX A</text><text class="s-s" x="76" y="42">calls and extensions</text><circle class="f-ok" cx="232" cy="28" r="5"/></g>
+  <g transform="translate(20,236)"><rect class="s-box" width="250" height="56" rx="10"/>
+    <g transform="translate(16,16)"><path class="i-line" d="M2 12v0M8 7v10M14 3v18M20 8v8M26 5v14M32 10v4M38 7v10M44 12v0"/></g>
+    <text class="s-t" x="76" y="25">Recorder</text><text class="s-s" x="76" y="42">call audio from the network</text><circle class="f-ok" cx="232" cy="28" r="5"/></g>
+  <path class="s-line" d="M270 48H320M270 120H320M270 192H320M270 264H320M320 48V264M320 156H462"/>
+  <path class="f-tx3" d="M462 150l10 6l-10 6z"/>
+  <text class="s-s" x="391" y="146" text-anchor="middle">UTMS reads each one</text>
+  <rect class="s-win" x="484" y="12" width="356" height="288" rx="12"/>
+  <text class="s-t" x="504" y="39">UTMS</text><text class="s-s" x="820" y="39" text-anchor="end">Site 1</text>
+  <line class="s-sep" x1="484" y1="54" x2="840" y2="54"/>
+  <rect class="s-box" x="500" y="68" width="154" height="76" rx="8"/>
+  <text class="s-s" x="514" y="90">Phones</text><text class="s-n" x="514" y="126">2 of 2</text><text class="s-b" x="590" y="126">up</text>
+  <rect class="s-box" x="670" y="68" width="154" height="76" rx="8"/>
+  <text class="s-s" x="684" y="90">Network</text><text class="s-n" x="684" y="126">1 of 1</text><text class="s-b" x="760" y="126">up</text>
+  <rect class="s-box" x="500" y="156" width="154" height="44" rx="8"/>
+  <circle class="f-ok" cx="516" cy="178" r="4"/><text class="s-t" x="528" y="183">PBX A</text><text class="s-s" x="640" y="182" text-anchor="end">answers</text>
+  <rect class="s-box" x="670" y="156" width="154" height="44" rx="8"/>
+  <circle class="f-ok" cx="686" cy="178" r="4"/><text class="s-t" x="698" y="183">Recorder</text><text class="s-s" x="810" y="182" text-anchor="end">answers</text>
+  <rect class="s-box" x="500" y="212" width="324" height="74" rx="8"/>
+  <text class="s-s" x="514" y="234">Open alarms</text>
+  <rect class="p-neu" x="514" y="246" width="58" height="22" rx="11"/><text class="t-2" x="543" y="261" text-anchor="middle">Minor</text>
+  <text class="s-b" x="584" y="261">Switch 1 port 6 has no link</text><text class="s-s" x="810" y="261" text-anchor="end">2 h</text>
+</svg>
+<figcaption>UTMS reads the switches, phones, PBX and recorders on site and shows them together in one console.</figcaption>
+</figure>
 
 <div class="cards one">
 <a class="card" href="marketing.html">
