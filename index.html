@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exctel UTMS</title>
+<meta name="description" content="Exctel UTMS, the Unified Telecom Monitoring System: one web console for the network, IP phones, PBX and call recording on an industrial site.">
+<style>
+:root {
+  --bg: #f6f7f8; --surf: #ffffff; --surf2: #eef0f2; --line: #d9dde2;
+  --tx1: #15181d; --tx2: #4a515c; --tx3: #707884;
+  --acc: #c8661a; --ok: #2f8f5b; --warn: #b7871f; --bad: #c2453b; --radio: #3b6fb6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141518; --surf: #1c1e22; --surf2: #24272c; --line: #30333a;
+    --tx1: #ecedef; --tx2: #a9adb4; --tx3: #7a7f87;
+    --acc: #e8862e; --ok: #46b97c; --warn: #d9a63e; --bad: #d65a50; --radio: #6b9be0;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141518; --surf: #1c1e22; --surf2: #24272c; --line: #30333a;
+  --tx1: #ecedef; --tx2: #a9adb4; --tx3: #7a7f87;
+  --acc: #e8862e; --ok: #46b97c; --warn: #d9a63e; --bad: #d65a50; --radio: #6b9be0;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--tx1); font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 16px; }
+header.top { border-bottom: 1px solid var(--line); background: var(--surf); }
+header.top .wrap { display: flex; align-items: center; gap: 12px; height: 52px; }
+.mark { width: 10px; height: 10px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent); }
+header.top b { font-weight: 600; }
+header.top b a { color: inherit; text-decoration: none; }
+header.top span { color: var(--tx3); font-size: 14px; }
+nav.toc { margin-left: auto; display: flex; gap: 16px; font-size: 14px; }
+nav.toc a { color: var(--tx2); text-decoration: none; }
+nav.toc a:hover, nav.toc a[aria-current="page"] { color: var(--tx1); }
+h1 { font-size: 34px; line-height: 1.2; font-weight: 600; margin: 48px 0 12px; }
+h2 { font-size: 24px; font-weight: 600; margin: 56px 0 8px; }
+h3 { font-size: 18px; font-weight: 600; margin: 28px 0 6px; }
+p { margin: 0 0 14px; color: var(--tx2); }
+p strong, li strong { color: var(--tx1); font-weight: 600; }
+a { color: var(--acc); }
+.lead { font-size: 18px; color: var(--tx2); max-width: 720px; }
+.note { font-size: 14px; color: var(--tx3); }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 32px 0 20px; }
+.cards.one { grid-template-columns: 1fr; max-width: 520px; }
+.card { display: block; background: var(--surf); border: 1px solid var(--line); border-radius: 14px; padding: 22px 22px 18px; color: inherit; text-decoration: none; }
+.card:hover { border-color: var(--acc); }
+.card h2 { font-size: 20px; margin: 0 0 8px; }
+.card p { margin: 0 0 12px; font-size: 15px; }
+.card .go { color: var(--acc); font-size: 14px; }
+.small-link { font-size: 15px; color: var(--tx2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; background: var(--surf); }
+.small-link a { font-weight: 600; }
+footer { border-top: 1px solid var(--line); margin-top: 64px; padding: 20px 0 40px; font-size: 13px; color: var(--tx3); }
+footer a { color: var(--tx2); margin-right: 14px; }
+@media (max-width: 860px) { nav.toc { display: none; } }
+@media (max-width: 640px) {
+  h1 { font-size: 27px; margin-top: 32px; }
+  h2 { font-size: 21px; margin-top: 44px; }
+  nav.toc { display: none; }
+  .cards { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><i class="mark" aria-hidden="true"></i><b><a href="index.html">UTMS</a></b><span>Overview</span>
+<nav class="toc"><a href="index.html" aria-current="page">Overview</a><a href="marketing.html">For the site</a><a href="https://urcane.github.io/utms-roip-explainer/">UTMS and RoIP</a></nav></div></header>
+
+<main class="wrap">
+<h1>Exctel UTMS</h1>
+<p class="lead">UTMS, the Unified Telecom Monitoring System, watches the telecom equipment on an industrial site: network switches and routers, IP phones, the PBX and the call recorders. It shows all of it in one web console, turns a fault into an alarm with what to check first, and records calls from the network.</p>
+<p class="note">Everything described on these pages runs in production today.</p>
+
+<div class="cards one">
+<a class="card" href="marketing.html">
+<h2>For the site and management</h2>
+<p>The problem UTMS solves on site, a tour of the console, what changes for the people who run the site, and how access is controlled and logged.</p>
+<span class="go">Read the overview</span>
+</a>
+</div>
+
+<p class="small-link">Also: <a href="https://urcane.github.io/utms-roip-explainer/">UTMS and RoIP</a>, an article on how a Radio over IP gateway would fit into UTMS.</p>
+</main>
+
+<footer><div class="wrap"><a href="marketing.html">For the site</a><a href="https://urcane.github.io/utms-roip-explainer/">UTMS and RoIP</a><br>Exctel UTMS · December 2026</div></footer>
+</body>
+</html>

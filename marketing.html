@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UTMS for the site and management</title>
+<meta name="description" content="What Exctel UTMS does for an industrial site: one console for the network, IP phones, PBX and call recording.">
+<style>
+:root {
+  --bg: #f6f7f8; --surf: #ffffff; --surf2: #eef0f2; --line: #d9dde2;
+  --tx1: #15181d; --tx2: #4a515c; --tx3: #707884;
+  --acc: #c8661a; --ok: #2f8f5b; --warn: #b7871f; --bad: #c2453b; --radio: #3b6fb6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141518; --surf: #1c1e22; --surf2: #24272c; --line: #30333a;
+    --tx1: #ecedef; --tx2: #a9adb4; --tx3: #7a7f87;
+    --acc: #e8862e; --ok: #46b97c; --warn: #d9a63e; --bad: #d65a50; --radio: #6b9be0;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141518; --surf: #1c1e22; --surf2: #24272c; --line: #30333a;
+  --tx1: #ecedef; --tx2: #a9adb4; --tx3: #7a7f87;
+  --acc: #e8862e; --ok: #46b97c; --warn: #d9a63e; --bad: #d65a50; --radio: #6b9be0;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--tx1); font: 16px/1.6 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 16px; }
+header.top { border-bottom: 1px solid var(--line); background: var(--surf); }
+header.top .wrap { display: flex; align-items: center; gap: 12px; height: 52px; }
+.mark { width: 10px; height: 10px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent); }
+header.top b { font-weight: 600; }
+header.top b a { color: inherit; text-decoration: none; }
+header.top span { color: var(--tx3); font-size: 14px; }
+nav.toc { margin-left: auto; display: flex; gap: 16px; font-size: 14px; }
+nav.toc a { color: var(--tx2); text-decoration: none; }
+nav.toc a:hover, nav.toc a[aria-current="page"] { color: var(--tx1); }
+h1 { font-size: 34px; line-height: 1.2; font-weight: 600; margin: 48px 0 12px; }
+h2 { font-size: 24px; font-weight: 600; margin: 56px 0 8px; }
+h3 { font-size: 18px; font-weight: 600; margin: 28px 0 6px; }
+p { margin: 0 0 14px; color: var(--tx2); }
+p strong, li strong { color: var(--tx1); font-weight: 600; }
+a { color: var(--acc); }
+.lead { font-size: 18px; color: var(--tx2); max-width: 720px; }
+.note { font-size: 14px; color: var(--tx3); }
+figure { margin: 20px 0 28px; background: var(--surf); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+figure svg { width: 100%; height: auto; display: block; }
+figure img { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--line); }
+figcaption { margin-top: 12px; font-size: 14px; color: var(--tx3); }
+ul, ol { color: var(--tx2); padding-left: 22px; margin: 0 0 14px; }
+li { margin: 4px 0; }
+.tw { overflow-x: auto; margin: 16px 0 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--surf); }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 15px; }
+th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--tx3); font-weight: 500; font-size: 13px; }
+tr:last-child td { border-bottom: 0; }
+td { color: var(--tx2); }
+td:first-child { color: var(--tx1); }
+.pill { display: inline-block; font-size: 13px; padding: 1px 10px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
+.pill.ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
+.pill.p2 { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, transparent); }
+.pill.no { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, transparent); }
+footer { border-top: 1px solid var(--line); margin-top: 64px; padding: 20px 0 40px; font-size: 13px; color: var(--tx3); }
+footer a { color: var(--tx2); margin-right: 14px; }
+/* svg tokens */
+.s-box { fill: var(--surf2); stroke: var(--line); stroke-width: 1.5; }
+.s-box2 { fill: var(--surf); stroke: var(--line); stroke-width: 1.5; }
+.s-box-acc { fill: var(--surf2); stroke: var(--acc); stroke-width: 1.5; }
+.s-box-bad { fill: var(--surf2); stroke: var(--bad); stroke-width: 1.5; }
+.s-t { fill: var(--tx1); font: 500 14px "Segoe UI", system-ui, sans-serif; }
+.s-s { fill: var(--tx3); font: 12px "Segoe UI", system-ui, sans-serif; }
+.s-m { fill: var(--tx3); font: 12px Consolas, monospace; }
+.s-line { stroke: var(--tx3); stroke-width: 1.5; fill: none; }
+.s-dash { stroke: var(--tx3); stroke-width: 1.5; fill: none; stroke-dasharray: 5 5; }
+.s-radio { stroke: var(--radio); stroke-width: 2; fill: none; }
+.s-acc { stroke: var(--acc); stroke-width: 2; fill: none; }
+.s-bad { stroke: var(--bad); stroke-width: 2; fill: none; }
+.f-ok { fill: var(--ok); } .f-bad { fill: var(--bad); } .f-acc { fill: var(--acc); } .f-radio { fill: var(--radio); } .f-tx3 { fill: var(--tx3); } .f-line { fill: var(--line); }
+.t-bad { fill: var(--bad); font: 500 12px "Segoe UI", system-ui, sans-serif; }
+.t-ok { fill: var(--ok); font: 500 12px "Segoe UI", system-ui, sans-serif; }
+.t-acc { fill: var(--acc); font: 500 12px "Segoe UI", system-ui, sans-serif; }
+@media (max-width: 860px) { nav.toc { display: none; } }
+@media (max-width: 640px) {
+  h1 { font-size: 27px; margin-top: 32px; }
+  h2 { font-size: 21px; margin-top: 44px; }
+  nav.toc { display: none; }
+  figure { padding: 12px; overflow-x: auto; }
+  figure svg { min-width: 640px; }
+  figcaption { position: sticky; left: 0; }
+}
+.shot { margin: 16px 0 28px; background: var(--surf); border: 1px solid var(--line); border-left: 3px solid var(--acc); border-radius: 12px; padding: 14px 18px; }
+.shot p { margin: 0; }
+.shot-k { display: block; font-size: 12px; color: var(--tx3); margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><i class="mark" aria-hidden="true"></i><b><a href="index.html">UTMS</a></b><span>For the site</span>
+<nav class="toc"><a href="index.html">Overview</a><a href="marketing.html" aria-current="page">For the site</a><a href="https://urcane.github.io/utms-roip-explainer/">UTMS and RoIP</a></nav></div></header>
+
+<main class="wrap">
+<h1>UTMS for the site and management</h1>
+<p class="lead">UTMS monitors the telecom on an industrial site: the network, the IP phones and the PBX, and call recording. This page walks through the console as it runs in production and what it changes for the people who run the site.</p>
+
+
+<h2 id="problem">The problem on site</h2>
+<p>The telecom on an industrial site comes from several systems and vendors. Each system has its own management tool and its own login, so nobody sees the whole site in one place. A fault is often found only when someone needs the phone or the link that stopped working.</p>
+<div class="tw"><table>
+<thead><tr><th>System</th><th>What is on site</th></tr></thead>
+<tbody>
+<tr><td>Network</td><td>Switches, routers, firewalls and radios from several brands</td></tr>
+<tr><td>Phones and PBX</td><td>IP phones on many switch ports, and one or more PBXs</td></tr>
+<tr><td>Call recording</td><td>Recorders that capture calls and keep the audio</td></tr>
+</tbody></table></div>
+<p>UTMS reads these systems and raises alarms. It watches the telecom equipment and does not control plant equipment.</p>
+
+<h2 id="console">What's in the console</h2>
+<p>The menu is grouped the same way as the table below. It shows only what the user's role allows, and a site picker in the top bar narrows each page to one site.</p>
+<div class="tw"><table>
+<thead><tr><th>Menu group</th><th>Pages</th></tr></thead>
+<tbody>
+<tr><td>Overview</td><td>Dashboard, alarms, alarm detail, assistant</td></tr>
+<tr><td>Master data</td><td>Devices, device page, sites</td></tr>
+<tr><td>Telephone</td><td>Overview, stations, PBX, call recordings, calling a phone</td></tr>
+<tr><td>System</td><td>System health, recorder health, maintenance windows, notifications, assistant review, AI configuration</td></tr>
+<tr><td>Access</td><td>Users, roles and permissions</td></tr>
+</tbody></table></div>
+
+<h3 id="dashboard">Dashboard</h3>
+<p>The dashboard puts the telephone side and the network side on one page. It shows how many phones (stations) are up, how many network devices are up, whether each call recorder answers, the switch drawn port by port with traffic on each port, the open alarms and the calls in progress.</p>
+<div class="shot"><span class="shot-k">On screen</span><p>The dashboard: 2 of 2 stations up, 1 of 1 network device up, the switch port by port, three open alarms and no call in progress.</p></div>
+
+<h3 id="alarms">Alarms</h3>
+<p>Operators work from the alarm console. It has tabs for active, acknowledged, cleared, suppressed and flapping alarms, with filters, sorting and bulk acknowledge. A fault that repeats raises the count on the alarm that is already open. Opening an alarm shows the rule and the value that fired it, how often it repeated, what to check first, and its timeline.</p>
+<div class="shot"><span class="shot-k">On screen</span><p>The alarm console with seven active alarms. Each row shows the severity, the state, the device, a summary with what to check, and how long it has been open.</p></div>
+
+<h3 id="phones">Phones and PBX</h3>
+<p>The telephone pages show each phone with its registration, whether it answers ping, the switch port that feeds it and its response time. The PBX page shows whether each PBX answers ping, its calls over 24 hours or 7 days, and the extensions registered on it. Where the network capture cannot see something, the page says so.</p>
+<div class="shot"><span class="shot-k">On screen</span><p>The PBX page: one PBX not answering ping, the other with its calls over the last 24 hours.</p></div>
+
+<h3 id="recordings">Call recordings</h3>
+<p>Calls are recorded from the network, without touching the phones. A call between two phones shows up as one row with the caller and the callee together. Playback is in stereo, side 1 on the left and side 2 on the right, with a mono switch and a mute for each side. A call in progress can be listened to live with the same controls. Each file is checked when it reaches the archive. Only authorised reviewers can play recordings, and each play, download and live listen is logged.</p>
+<div class="shot"><span class="shot-k">On screen</span><p>Call recordings, with a call between two phones open in the player. The banner at the top says playback is restricted and logged.</p></div>
+
+<h3 id="call">Calling a phone from the console</h3>
+<p>From the call recordings page, an authorised user can call a phone on site through the PBX. They pick the site, the PBX and the phone, and the list shows whether each phone is up. The call uses the computer's microphone and speaker. It is recorded like any other call and logged under the name of the person who placed it. Calling needs its own permission, which administrators have by default.</p>
+<div class="shot"><span class="shot-k">On screen</span><p>The call dialog, with no call placed.</p></div>
+
+<h3 id="assistant">Assistant</h3>
+<p>The assistant answers questions about alarms, devices, sites, and the time taken to acknowledge and repair faults, using live UTMS data. It cannot acknowledge, clear or change anything. It runs as the person asking, so it sees only what they may see, and it lists the data it read under each answer. Conversations are kept for review, and two misuse decisions in 30 days suspend a user's chat.</p>
+<div class="shot"><span class="shot-k">On screen</span><p>The assistant review page that administrators use: 9 questions today, 2 open flags, and the transcript chain intact.</p></div>
+
+<h3 id="health">System health and maintenance windows</h3>
+<p>UTMS watches its own parts. System health shows each component with its state and how many devices are sending data. A device that goes silent shows as no data, never as healthy. During planned work, a maintenance window holds back notifications for the alarms it covers, but the downtime still counts in availability. Alarms still open when the window ends are raised again. Notifications go out by email or webhook and escalate until someone acknowledges.</p>
+<div class="shot"><span class="shot-k">On screen</span><p>System health: each UTMS component with its state, and 6 of 7 devices sending data.</p></div>
+
+<h2 id="people">What it means for the people who run the site</h2>
+<div class="tw"><table>
+<thead><tr><th style="width:24%">For</th><th>What changes</th></tr></thead>
+<tbody>
+<tr><td>Faults</td><td>UTMS raises an alarm when a device misses its polls</td></tr>
+<tr><td>One console</td><td>Network, phones, PBX and recordings are in the same console</td></tr>
+<tr><td>Less noise</td><td>A fault that repeats is counted on one alarm, and planned work in a maintenance window sends no notifications</td></tr>
+<tr><td>Recordings</td><td>Files are checked on arrival, and only authorised reviewers can play them</td></tr>
+<tr><td>Questions</td><td>The assistant answers from live data and cannot change anything</td></tr>
+<tr><td>Who did what</td><td>Roles decide who may do what, and the logs show who did it</td></tr>
+</tbody></table></div>
+
+<h2 id="roles">Roles and audit</h2>
+<p>Access follows roles. Three are built in: Administrator, Manager and Operator. Administrators can add more, and a user with no role has no access. The server checks the permission on every request, and the menu follows the same permissions.</p>
+<div class="shot"><span class="shot-k">On screen</span><p>The built-in roles: Administrator (29 permissions), Manager (21) and Operator (19).</p></div>
+<p>UTMS keeps a record of who did what:</p>
+<ul>
+<li>The application can write to the audit log but cannot edit or delete it.</li>
+<li>Changes to a device keep the values from before and after.</li>
+<li>Each play, download and live listen of a recording is logged.</li>
+<li>A call placed from the console is logged under the name of the person who placed it.</li>
+<li>Assistant conversations are kept for 180 days, chained so that a changed transcript is detected.</li>
+</ul>
+
+<h2 id="close">In short</h2>
+<p>UTMS gives an industrial site one console for the network, the IP phones, the PBX and call recording. Everything on this page runs in production today.</p>
+<p>For how a Radio over IP gateway would fit in, read <a href="https://urcane.github.io/utms-roip-explainer/">UTMS and RoIP</a>.</p>
+</main>
+
+<footer><div class="wrap"><a href="index.html">Overview</a><a href="https://urcane.github.io/utms-roip-explainer/">UTMS and RoIP</a><br>Exctel UTMS · December 2026</div></footer>
+</body>
+</html>
