@@ -111,11 +111,18 @@ footer a { color: var(--tx2); margin-right: 14px; }
 .w1 { stroke: var(--radio); stroke-width: 3; stroke-linecap: round; fill: none; }
 .w2 { stroke: var(--acc); stroke-width: 3; stroke-linecap: round; fill: none; }
 .dim { opacity: .35; }
+details.faq { background: var(--surf); border: 1px solid var(--line); border-radius: 12px; margin: 10px 0; }
+details.faq summary { cursor: pointer; padding: 14px 18px; color: var(--tx1); font-weight: 500; list-style: none; position: relative; padding-right: 44px; }
+details.faq summary::-webkit-details-marker { display: none; }
+details.faq summary::after { content: "+"; position: absolute; right: 18px; top: 12px; color: var(--tx3); font-size: 20px; line-height: 1; }
+details.faq[open] summary::after { content: "−"; }
+details.faq summary:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; border-radius: 12px; }
+details.faq p { margin: 0; padding: 0 18px 16px; }
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap"><i class="mark" aria-hidden="true"></i><b><a href="index.html">UTMS</a></b><span>For the site</span>
-<nav class="toc"><a href="index.html">Overview</a><a href="marketing.html" aria-current="page">For the site</a><a href="https://urcane.github.io/utms-roip-explainer/">UTMS and RoIP</a></nav></div></header>
+<nav class="toc"><a href="index.html">Overview</a><a href="marketing.html" aria-current="page">For the site</a><a href="https://urcane.github.io/utms-roip-explainer/">UTMS and RoIP</a><a href="#faq">FAQ</a></nav></div></header>
 
 <main class="wrap">
 <h1>UTMS for the site and management</h1>
@@ -515,6 +522,47 @@ footer a { color: var(--tx2); margin-right: 14px; }
 <li>A call placed from the console is logged under the name of the person who placed it.</li>
 <li>Assistant conversations are kept for 180 days, chained so that a changed transcript is detected.</li>
 </ul>
+
+<h2 id="faq">Questions people ask</h2>
+
+<details class="faq"><summary>Does UTMS control or change our equipment?</summary>
+<p>No. UTMS reads from devices and raises alarms; it does not change settings or control plant equipment. The one exception is a test call: an Administrator can ring a site phone from the console, and that call is recorded and logged under their name.</p></details>
+
+<details class="faq"><summary>Do we have to replace our switches, phones or PBX?</summary>
+<p>No. UTMS uses the standard ways equipment already reports its state: ping, SNMP and SIP. That lets it watch equipment from different brands side by side. A device that only reports through its own vendor interface needs a small adapter first.</p></details>
+
+<details class="faq"><summary>Is anything installed on the phones?</summary>
+<p>No. Calls are recorded from a copy of the network traffic that the switch already carries, so the phones and the PBX are not touched. Registration of each phone is learned the same way, by listening.</p></details>
+
+<details class="faq"><summary>How do we hear about a fault?</summary>
+<p>The fault becomes one alarm in the console, with its severity and what to check first. The console updates on its own, without a page refresh. Alarms can also go out by email or webhook, set up as escalation steps.</p></details>
+
+<details class="faq"><summary>What about planned work? Will it flood us with alarms?</summary>
+<p>No. Put the work in a maintenance window first. Alarms from the devices in that window stay quiet until it ends, and UTMS also holds back alarms from devices that sit behind one that is already down.</p></details>
+
+<details class="faq"><summary>Who can listen to call recordings?</summary>
+<p>Only roles that are given that permission. Every play, download and live listen is written to the audit log with who, when and from where.</p></details>
+
+<details class="faq"><summary>What can the AI assistant see, and can it change anything?</summary>
+<p>It reads live alarms, device status, site summaries, response times and alarm trends, and it cannot change anything. Administrators and Managers can use it by default. Questions and the data the tools read are sent to the AI model provider to produce the answer, every conversation is logged, and people with review rights check flagged questions on the assistant review page.</p></details>
+
+<details class="faq"><summary>Where does UTMS run? Is it in the cloud?</summary>
+<p>UTMS runs on a server on site, and people open the console in a web browser over HTTPS. The only outside connection is the AI assistant's model provider, used when someone asks the assistant a question.</p></details>
+
+<details class="faq"><summary>What happens if the link between site and server drops?</summary>
+<p>The collector on site keeps its readings and sends them when the link is back, so the history has no gap. Inside the server, a reading is only confirmed after it is stored, so a restart does not lose it.</p></details>
+
+<details class="faq"><summary>How much history does UTMS keep?</summary>
+<p>Readings are kept in full detail for 30 days and as five-minute summaries for 13 months. Assistant conversations are kept for 180 days.</p></details>
+
+<details class="faq"><summary>Can one console cover several sites?</summary>
+<p>Yes. Each site gets its own collector, and all of them report to one server. A site picker in the console narrows every page to one site.</p></details>
+
+<details class="faq"><summary>Does UTMS watch itself?</summary>
+<p>Yes. The system health page shows each part of UTMS and whether every device is still sending data, so a silent gap is visible instead of looking like "all quiet".</p></details>
+
+<details class="faq"><summary>What does UTMS cover today, and what comes next?</summary>
+<p>Today: the network, IP phones and the PBX, and call recording. Next, in a later phase: other site systems, including UHF/VHF radio. The article <a href="https://urcane.github.io/utms-roip-explainer/">UTMS and RoIP</a> shows how a radio gateway would fit in.</p></details>
 
 <h2 id="close">In short</h2>
 <p>UTMS gives an industrial site one console for the network, the IP phones, the PBX and call recording. Everything on this page runs in production today.</p>
